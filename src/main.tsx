@@ -26,6 +26,7 @@ createRoot(document.getElementById('root')!).render(
         }
         a {
           color: #1672f7;
+          text-decoration: none;
         }
       `}
     />
