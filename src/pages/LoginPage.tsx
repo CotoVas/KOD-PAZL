@@ -1,65 +1,36 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
-import type { UserRole } from '../types';
 
-export function LoginPage({ onLogin }: { onLogin: (role: UserRole, remember: boolean) => void }) {
-    const [login, setLogin] = useState('');
-    const [password, setPassword] = useState('');
-    const [remember, setRemember] = useState(false);
-    const [error, setError] = useState('');
-    const navigate = useNavigate();
+export function LoginPage({ setUsername }) {
+    const [userLogin, setUserLogin] = useState('');
 
-    function handleSubmit(e: React.FormEvent) {
+    function handleSubmit(e) {
         e.preventDefault();
-
-        if (login === 'admin' && password === 'admin') {
-            onLogin('admin', remember);
-            navigate('/admin');
-        } else if (login === 'user' && password === 'user') {
-            onLogin('user', remember);
-            navigate('/');
-        } else {
-            setError('Неверный логин или пароль');
-        }
+        setUsername(userLogin);
     }
 
     return (
         <section>
             <h2>Добро пожаловать!</h2>
-            <form onSubmit={handleSubmit}>
+            <form>
                 <label htmlFor="">
                     Логин
                     <input
+                        onChange={(e) => setUserLogin(e.target.value)}
                         type="text"
-                        value={login}
-                        onChange={(e) => setLogin(e.target.value)}
                     />
                 </label>
                 <br />
-
                 <label htmlFor="">
                     Пароль
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
+                    <input type="password" />
                 </label>
                 <br />
-
                 <label htmlFor="">
-                    <input
-                        type="checkbox"
-                        checked={remember}
-                        onChange={(e) => setRemember(e.target.checked)}
-                    />
+                    <input type="checkbox" />
                     Запомнить меня
                 </label>
                 <br />
-
-                {error && <p style={{ color: 'red' }}>{error}</p>}
-
-                <button type="submit">Войти</button>
+                <button onClick={handleSubmit}>Войти</button>
             </form>
         </section>
     );

@@ -1,65 +1,49 @@
-import './App.css';
-import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
-import type { UserRole } from './types';
+import { createContext, useState } from 'react';
 import { TestPage } from './pages/TestPage';
 import { TestsPage } from './pages/TestsPage';
 import { ProfilePage } from './pages/ProfilePage';
-import { ResultPage } from './pages/ResultPage';
-import { LoginPage } from './pages/LoginPage';
 import { AppLayout } from './components/AppLayout';
-import { AdminLayout } from './components/AdminLayout';
-import { AdminMainPage, AdminTestsPage, AdminUsersPage } from './pages/AdminPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+import { LoginPage } from './pages/LoginPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
+export const UsernameContext = createContext('user');
+
 export function App() {
-    const [role, setRole] = useState<UserRole | null>(() => {
-        const saved = localStorage.getItem('role');
-        return saved === 'admin' || saved === 'user' ? saved : null;
-    });
-
-    function login(newRole: UserRole, remember: boolean) {
-        setRole(newRole);
-        if (remember) {
-            localStorage.setItem('role', newRole);
-        }
-    }
-
-    const isAuth = role !== null;
+    const [username, setUsername] = useState('user');
+    const isAuth = true;
     const isChecking = false;
+    console.log('username', username);
 
     return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/login" element={<LoginPage onLogin={login} />} />
+        <UsernameContext value={username}>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<AppLayout />}>
+                        <Route
+                            path="/login"
+                            element={<LoginPage setUsername={setUsername} />}
+                        />
 
-                <Route path="/" element={<AppLayout />}>
-                    <Route
-                        element={
-                            <ProtectedRoute
-                                isAuth={isAuth}
-                                isChecking={isChecking}
+                        <Route
+                            element={
+                                <ProtectedRoute
+                                    isAuth={isAuth}
+                                    isChecking={isChecking}
+                                />
+                            }
+                        >
+                            <Route path="tests" element={<TestsPage />} />
+                            <Route
+                                path="tests/:testId"
+                                element={<TestPage />}
                             />
-                        }
-                    >
-                        <Route index element={<TestsPage />} />
-                        <Route path="tests" element={<TestsPage />} />
-                        <Route path="tests/:testId" element={<TestPage />} />
-                        <Route path="stats" element={<h3>Статистика</h3>} />
-                        <Route path="profile" element={<ProfilePage />} />
-                        <Route path="result" element={<ResultPage />} />
+                            <Route path="stats" element={<h3>Статистика</h3>} />
+                            <Route path="profile" element={<ProfilePage />} />
+                        </Route>
                     </Route>
-                </Route>
-
-                <Route path="/admin" element={<AdminLayout />}>
-                    <Route index element={<AdminMainPage />} />
-                    <Route path="tests" element={<AdminTestsPage />} />
-                    <Route path="users" element={<AdminUsersPage />} />
-                </Route>
-
-                <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-        </BrowserRouter>
+                </Routes>
+            </BrowserRouter>
+        </UsernameContext>
     );
 }
