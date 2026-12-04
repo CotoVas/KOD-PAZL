@@ -26,11 +26,6 @@ export function App() {
         }
     }
 
-    function logout() {
-        setRole(null);
-        localStorage.removeItem('role');
-    }
-
     const isAuth = role !== null;
     const isChecking = false;
 
