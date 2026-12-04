@@ -1,17 +1,25 @@
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
+import { Arrow } from '../icons/Arrow';
 
 export function TestPage() {
-    const { testId } = useParams();
+  const params = useParams();
+  const navigate = useNavigate();
 
-    return (
-        <section>
-            <Link to="/app/tests" style={{ display: 'inline-block', marginBottom: '20px', color: '#666' }}>
-                🔙 Назад к списку
-            </Link>
-            
-            <h2>Тестирование #{testId}</h2>
-            <p>Длинное описание дадададададададададададададададададададада </p>
-            <p>Здесь будут вопросы теста...</p>
-        </section>
-    );
+  function handleTestFinish() {
+    navigate('/result', { replace: true });
+  }
+
+  return (
+    <section>
+      <h2>
+        <Link to="/tests">
+          <Arrow />{' '}
+        </Link>{' '}
+        Тестирование №{params.testId}
+      </h2>
+      <p>Описание тестирования длинный текст</p>
+
+      <button onClick={handleTestFinish}>Завершить</button>
+    </section>
+  );
 }

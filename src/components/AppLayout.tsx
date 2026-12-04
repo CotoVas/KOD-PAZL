@@ -32,7 +32,6 @@ const Main = styled.main`
     padding: 20px;
 `;
 
-// Вот это ключевое - стилизованный NavLink с поддержкой active
 const StyledNavLink = styled(NavLink)`
     color: rgba(9, 9, 11, 1);
     padding: 10px;
@@ -55,17 +54,17 @@ export function AppLayout() {
     return (
         <Wrapper>
             <Aside>
-                <StyledNavLink to="/app/tests">
+                <StyledNavLink to="/tests">
                     <Container>
                         <TestIcon /> Тестирования
                     </Container>
                 </StyledNavLink>
-                <StyledNavLink to="/app/stats">
+                <StyledNavLink to="/stats">
                     <Container>
                         <StatsIcon /> Статистика
                     </Container>
                 </StyledNavLink>
-                <StyledNavLink to="/app/profile">
+                <StyledNavLink to="/profile">
                     <Container>
                         <ProfileIcon /> Профиль
                     </Container>

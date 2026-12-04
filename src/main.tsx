@@ -1,7 +1,7 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { Global, css } from '@emotion/react'
-import App from './App.tsx'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Global, css } from '@emotion/react';
+import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -31,5 +31,5 @@ createRoot(document.getElementById('root')!).render(
       `}
     />
     <App />
-  </StrictMode>,
-)
+  </StrictMode>
+);
