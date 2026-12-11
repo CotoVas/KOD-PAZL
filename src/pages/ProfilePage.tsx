@@ -1,13 +1,12 @@
-import { useContext } from 'react';
-import { UsernameContext } from '../App';
+import { useAuth } from '../AuthContext';
 
 export function ProfilePage() {
-    const username = useContext(UsernameContext);
+    const { role } = useAuth();
 
     return (
         <section>
-            <h2>ProfilePage</h2>
-            <div>hello, {username}</div>
+            <h2>Профиль</h2>
+            <div>Роль: {role}</div>
         </section>
     );
 }

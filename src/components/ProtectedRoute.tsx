@@ -1,11 +1,14 @@
 import { Navigate, Outlet } from 'react-router';
+import { useAuth } from '../AuthContext';
 
-export function ProtectedRoute({ isAuth, isChecking }: { isAuth: boolean; isChecking: boolean }) {
+export function ProtectedRoute({ allowedRole }: { allowedRole: 'user' | 'admin' }) {
+    const { role, isChecking } = useAuth();
+
     if (isChecking) {
-        return <h2>is checking user</h2>;
+        return <h2>Проверка пользователя...</h2>;
     }
 
-    if (!isAuth) {
+    if (role !== allowedRole) {
         return <Navigate to="/login" replace />;
     }
 

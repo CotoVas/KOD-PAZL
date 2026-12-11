@@ -1,5 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
-import { createContext, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { TestPage } from './pages/TestPage';
 import { TestsPage } from './pages/TestsPage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -7,43 +6,22 @@ import { AppLayout } from './components/AppLayout';
 import { LoginPage } from './pages/LoginPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
-export const UsernameContext = createContext('user');
-
 export function App() {
-    const [username, setUsername] = useState('user');
-    const isAuth = true;
-    const isChecking = false;
-    console.log('username', username);
-
     return (
-        <UsernameContext value={username}>
-            <BrowserRouter>
-                <Routes>
-                    <Route path="/" element={<AppLayout />}>
-                        <Route
-                            path="/login"
-                            element={<LoginPage setUsername={setUsername} />}
-                        />
+        <BrowserRouter>
+            <Routes>
+                <Route path="/login" element={<LoginPage />} />
 
-                        <Route
-                            element={
-                                <ProtectedRoute
-                                    isAuth={isAuth}
-                                    isChecking={isChecking}
-                                />
-                            }
-                        >
-                            <Route path="tests" element={<TestsPage />} />
-                            <Route
-                                path="tests/:testId"
-                                element={<TestPage />}
-                            />
-                            <Route path="stats" element={<h3>Статистика</h3>} />
-                            <Route path="profile" element={<ProfilePage />} />
-                        </Route>
+                <Route path="/" element={<AppLayout />}>
+                    <Route element={<ProtectedRoute allowedRole="user" />}>
+                        <Route index element={<Navigate to="/tests" replace />} />
+                        <Route path="tests" element={<TestsPage />} />
+                        <Route path="tests/:testId" element={<TestPage />} />
+                        <Route path="stats" element={<h3>Статистика</h3>} />
+                        <Route path="profile" element={<ProfilePage />} />
                     </Route>
-                </Routes>
-            </BrowserRouter>
-        </UsernameContext>
+                </Route>
+            </Routes>
+        </BrowserRouter>
     );
 }

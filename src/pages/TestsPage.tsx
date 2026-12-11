@@ -1,25 +1,26 @@
-import { Link } from 'react-router';
+import styled from '@emotion/styled';
+import { tests } from '../data/tests';
+import { TestCard } from '../components/TestCard';
+
+const Grid = styled.div`
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+`;
 
 export function TestsPage() {
-    const tests = [
-        { id: 1, name: 'JavaScript' },
-        { id: 2, name: 'Python' },
-        { id: 3, name: 'Java' },
-        { id: 4, name: 'C#' },
-        { id: 5, name: 'Go' },
-        { id: 6, name: 'Rust' },
-    ];
-
     return (
         <section>
-            <h2>TestsPage</h2>
-            <ul>
-                {tests.map((t) => (
-                    <li>
-                        <Link to={`${t.id}`}>{t.name}</Link>
-                    </li>
+            <h2>Каталог тестирований</h2>
+            <Grid>
+                {tests.map((test) => (
+                    <TestCard key={test.id} test={test} />
                 ))}
-            </ul>
+            </Grid>
         </section>
     );
 }
