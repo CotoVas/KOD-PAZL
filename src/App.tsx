@@ -5,13 +5,14 @@ import { ProfilePage } from './pages/ProfilePage';
 import { AppLayout } from './components/AppLayout';
 import { LoginPage } from './pages/LoginPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { TestRunPage } from "./pages/TestRunPage";
 
 export function App() {
     return (
         <BrowserRouter>
             <Routes>
                 <Route path="/login" element={<LoginPage />} />
-
+                <Route path="tests/:testId" element={<TestRunPage />} />
                 <Route path="/" element={<AppLayout />}>
                     <Route element={<ProtectedRoute allowedRole="user" />}>
                         <Route index element={<Navigate to="/tests" replace />} />

@@ -13,5 +13,23 @@ export type TestItem = {
     deadline: string;
     duration: number;
     score?: number;
+    maxScore?: number;
     status: TestStatus;
 };
+
+export type TypeQuetion = 'text' | 'single' | 'multiple'
+
+export type Option = {
+    id: string;
+    text: string;
+};
+
+export type Question = {
+    id: string;
+    type: TypeQuetion;
+    points: number;
+    correctAnswers: string[];
+    title: string;
+    description?: string;
+    options?: Option[];
+}
